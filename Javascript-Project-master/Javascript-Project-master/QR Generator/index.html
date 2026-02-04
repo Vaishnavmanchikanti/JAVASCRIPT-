@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- css link -->
+<link rel=stylesheet href=qr.css>
+<meta http-equiv=Content-Type content="text/html; charset=utf-8">
+<title>Generator QR</title>
+<meta name=viewport content="width=device-width">
+
+</head>
+<!-- body section -->
+<body>
+<noscript>Sorry, but you'll need JavaScript for this.</noscript>
+<div id=qr></div>
+<!-- javascript-->
+
+<input type=text id=code>
+<!-- js link -->
+<script src=qr.js></script>
+<script>
+var code = location.search.substr(1);
+var size = 400;
+var qrCode = new QRCode("qr", {
+	text: code || "https://mausamsingh.netlify.app/",
+	width: size,
+	height: size
+});
+
+var input = document.getElementById("code");
+
+input.focus();
+
+input.value = code;
+
+var oldValue = input.value;
+input.addEventListener("keyup", function() {
+	if (this.value !== oldValue)
+		qrCode.makeCode(this.value);
+	oldValue = this.value;
+});
+
+</script>
+
+</body>
+</html>
